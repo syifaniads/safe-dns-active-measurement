@@ -26,7 +26,7 @@ python3 active_measurement_simulation/simulate_dnssec_active_measurement.py
 
 The simulation normalizes candidate names, classifies DNSSEC evidence, selects endpoints from recorded SOA evidence, reconciles the five DNS message sections and calculates AF, then aggregates by domain and pairs the DO conditions. E01 uses a 40-byte query and 72- and 176-byte responses, giving ΔAF = +2.600 and ΔS = +104 bytes. E02 has a valid DO=1 response with AF = 5.000. That response contributes to RM2. RM3 requires both responses, so the E02 pair is incomplete.
 
-The [historical group summary](active_measurement_simulation/data/historical_group_summary.json) is labeled separately in the simulation output. It reports historical coverage and RM1 status counts and includes the A and TXT results from Tables 6.2 and 6.3. The source is Syifani Adillah Salsabila, *Evaluasi Faktor Amplifikasi Respons DNS pada Domain .ac.id Berdasarkan Status Implementasi DNSSEC dan Tipe Kueri*, P2 revision, with the full-frame RM1 counts confirmed against the verified archive. The synthetic inputs were created independently of the research data.
+The [historical group summary](active_measurement_simulation/data/historical_group_summary.json) is labeled separately in the simulation output. It reports historical coverage and RM1 status counts and includes the A and TXT results from Tables 6.2 and 6.3. The synthetic inputs were created independently of the research data.
 
 ## Verify a clean checkout
 
@@ -106,4 +106,4 @@ The timing audit reads the instrument file only to verify its hash. Per-domain C
 
 ## License
 
-The code and synthetic inputs are licensed under the [MIT License](LICENSE). Historical aggregate figures are attributed to the thesis as described above.
+The code and synthetic inputs are licensed under the [MIT License](LICENSE). The historical aggregate figures come from the thesis tables referenced above.
