@@ -1,0 +1,217 @@
+{
+  "keterangan": "Skenario sintetis. Angka ilustrasi dibuat terpisah dari arsip.",
+  "sumber": {
+    "daftar_sintetis_1": [
+      " D01.",
+      "D02",
+      "D03"
+    ],
+    "daftar_sintetis_2": [
+      "D01",
+      "D04",
+      "D05"
+    ]
+  },
+  "bukti": {
+    "D01": {
+      "ds_cocok": true,
+      "tanda_tangan_valid": true
+    },
+    "D02": {
+      "ds_tidak_ada": true,
+      "tanda_tangan_valid": true
+    },
+    "D03": {
+      "ds_tidak_ada": true,
+      "material_tidak_ada": true
+    },
+    "D04": {
+      "ds_tidak_ada": true,
+      "material_tidak_ada": true
+    }
+  },
+  "endpoint": {
+    "D01": [
+      {
+        "label": "E03",
+        "nama": "NS-1",
+        "alamat": "2001:db8::1",
+        "soa_valid": true
+      },
+      {
+        "label": "E02",
+        "nama": "NS-1",
+        "alamat": "192.0.2.2",
+        "soa_valid": true
+      },
+      {
+        "label": "E01",
+        "nama": "NS-1",
+        "alamat": "192.0.2.1",
+        "soa_valid": true
+      }
+    ],
+    "D02": [
+      {
+        "label": "E01",
+        "nama": "NS-1",
+        "alamat": "192.0.2.3",
+        "soa_valid": true
+      }
+    ],
+    "D03": [
+      {
+        "label": "E01",
+        "nama": "NS-1",
+        "alamat": "192.0.2.4",
+        "soa_valid": true
+      }
+    ],
+    "D04": [
+      {
+        "label": "E01",
+        "nama": "NS-1",
+        "alamat": "192.0.2.5",
+        "soa_valid": true
+      }
+    ]
+  },
+  "jenis_kueri": [
+    "A"
+  ],
+  "observasi": [
+    {
+      "domain": "D01",
+      "endpoint": "E01",
+      "kueri": "A",
+      "do": 0,
+      "status": "valid",
+      "kueri_byte": 40,
+      "respons_byte": 72,
+      "bagian_byte": [
+        12,
+        17,
+        32,
+        0,
+        11
+      ]
+    },
+    {
+      "domain": "D01",
+      "endpoint": "E01",
+      "kueri": "A",
+      "do": 1,
+      "status": "valid",
+      "kueri_byte": 40,
+      "respons_byte": 176,
+      "bagian_byte": [
+        12,
+        17,
+        136,
+        0,
+        11
+      ]
+    },
+    {
+      "domain": "D01",
+      "endpoint": "E02",
+      "kueri": "A",
+      "do": 0,
+      "status": "hilang"
+    },
+    {
+      "domain": "D01",
+      "endpoint": "E02",
+      "kueri": "A",
+      "do": 1,
+      "status": "valid",
+      "kueri_byte": 40,
+      "respons_byte": 200,
+      "bagian_byte": [
+        12,
+        17,
+        160,
+        0,
+        11
+      ]
+    },
+    {
+      "domain": "D02",
+      "endpoint": "E01",
+      "kueri": "A",
+      "do": 0,
+      "status": "valid",
+      "kueri_byte": 40,
+      "respons_byte": 80,
+      "bagian_byte": [
+        12,
+        17,
+        40,
+        0,
+        11
+      ]
+    },
+    {
+      "domain": "D02",
+      "endpoint": "E01",
+      "kueri": "A",
+      "do": 1,
+      "status": "valid",
+      "kueri_byte": 40,
+      "respons_byte": 160,
+      "bagian_byte": [
+        12,
+        17,
+        120,
+        0,
+        11
+      ]
+    },
+    {
+      "domain": "D03",
+      "endpoint": "E01",
+      "kueri": "A",
+      "do": 0,
+      "status": "valid",
+      "kueri_byte": 40,
+      "respons_byte": 72,
+      "bagian_byte": [
+        12,
+        17,
+        32,
+        0,
+        11
+      ]
+    },
+    {
+      "domain": "D03",
+      "endpoint": "E01",
+      "kueri": "A",
+      "do": 1,
+      "status": "valid",
+      "kueri_byte": 40,
+      "respons_byte": 72,
+      "bagian_byte": [
+        12,
+        17,
+        32,
+        0,
+        11
+      ]
+    },
+    {
+      "domain": "D04",
+      "endpoint": "E01",
+      "kueri": "A",
+      "do": 0,
+      "status": "hilang"
+    },
+    {
+      "domain": "D04",
+      "endpoint": "E01",
+      "kueri": "A",
+      "do": 1,
+      "status": "hilang"
+    }
+  ]
+}

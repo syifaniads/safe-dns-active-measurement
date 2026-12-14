@@ -1,0 +1,21 @@
+{
+  "zona": "contoh.test.",
+  "waktu_pengamatan": "2026-12-01T00:00:00+00:00",
+  "status_bukti_induk": "ds_induk_terverifikasi",
+  "ds": [
+    "46160 13 2 32fc61aef418a87bf4ec116629927fe0df6092d85e8158bb33cf1cc68fa8145a"
+  ],
+  "dnskey": [
+    "257 3 13 TEGBTr8+eUdhyIkEdJqsiT40Fj1FceXh fVQfbC6jK2LkVEKQRm4XaTE+V9IudNa4 3c5VlSvpbZL2wTcEb4Kqjg=="
+  ],
+  "rdclass": "IN",
+  "rrsig_dnskey": [
+    "DNSKEY 13 2 300 20261201000100 20261130235900 46160 contoh.test. LUikAItwyW0ldqyH1LHeat2hB7A0anq8 xzFaMQ9BqyKOws8HtCvQX/pBWmp7G1bO l+yrMYSc7Owz9oTkdcDC3w=="
+  ],
+  "soa": [
+    "ns.contoh.test. admin.contoh.test. 1 3600 1200 86400 300"
+  ],
+  "rrsig_soa": [
+    "SOA 13 2 300 20261201000100 20261130235900 46160 contoh.test. 7gJMAvYcVmlBWFWySsnn4T/iELW4RiVo 6yujNv9fumVfU6lS0xLWVPF9wwE36duI TG0GIddXBiHOYiYcqLzVQA=="
+  ]
+}

@@ -1,0 +1,73 @@
+Tahap 1 | Kerangka kandidat
+  Masukan: Skenario sintetis. Angka ilustrasi dibuat terpisah dari arsip.
+  5 nama unik setelah penyeragaman nama.
+
+Tahap 2 | Klasifikasi DNSSEC
+  D01: Delegated-Signed
+  D02: Island-Signed
+  D03: Unsigned
+  D04: Unsigned
+  D05: di luar sampel karena bukti belum cukup
+  Delegated-Signed: 1
+  Island-Signed: 1
+  Unsigned: 2
+
+Tahap 3 | Pemilihan endpoint dan kelompok kueri
+  D01: E01, E02
+  D02: E01
+  D03: E01
+  D04: E01
+  A → operasional
+  AAAA → operasional
+  NS → operasional
+  MX → operasional
+  TXT → operasional
+  DNSKEY → pendukung kriptografi
+  ANY → pemeriksaan tambahan ANY
+  A_NEGATIF → pemeriksaan respons negatif
+
+Tahap 4 | Rekonsiliasi ukuran pesan dan AF
+  D01/E01 A DO=0: 12 + 17 + 32 + 0 + 11 = 72 B, AF 72/40 = 1,800×
+  D01/E01 A DO=1: 12 + 17 + 136 + 0 + 11 = 176 B, AF 176/40 = 4,400×
+  D01/E02 A DO=1: 12 + 17 + 160 + 0 + 11 = 200 B, AF 200/40 = 5,000×
+  D02/E01 A DO=0: 12 + 17 + 40 + 0 + 11 = 80 B, AF 80/40 = 2,000×
+  D02/E01 A DO=1: 12 + 17 + 120 + 0 + 11 = 160 B, AF 160/40 = 4,000×
+  D03/E01 A DO=0: 12 + 17 + 32 + 0 + 11 = 72 B, AF 72/40 = 1,800×
+  D03/E01 A DO=1: 12 + 17 + 32 + 0 + 11 = 72 B, AF 72/40 = 1,800×
+
+Tahap 5 | Agregasi domain dan pasangan DO
+  D01/E01: ΔS +104 B, ΔAF +2,600×
+  D01/E02: pasangan tidak lengkap (DO=0 hilang)
+  D01: maksimum AF DO=1 5,000×
+  D01: 1 pasangan, rata-rata ΔAF +2,600× dan ΔS +104,0 B
+  D02/E01: ΔS +80 B, ΔAF +2,000×
+  D02: maksimum AF DO=1 4,000×
+  D02: 1 pasangan, rata-rata ΔAF +2,000× dan ΔS +80,0 B
+  D03/E01: ΔS +0 B, ΔAF +0,000×
+  D03: maksimum AF DO=1 1,800×
+  D03: 1 pasangan, rata-rata ΔAF +0,000× dan ΔS +0,0 B
+  D04/E01: pasangan tidak lengkap (DO=0/1 hilang)
+  D04: maksimum AF DO=1 tidak tersedia
+  D04: 0 pasangan, selisih tidak tersedia
+  RM2 A Delegated-Signed: 1/1 domain valid, median maksimum 5,000×
+  RM2 A Island-Signed: 1/1 domain valid, median maksimum 4,000×
+  RM2 A Unsigned: 1/2 domain valid, median maksimum 1,800×
+
+Agregat historis dari naskah (Revisi P2)
+  Kerangka 1056, di luar sampel 46, sampel 1010, endpoint 1952.
+  31232/31232 pengamatan selesai, 27236 masuk analisis.
+  RM1 Delegated-Signed: 29/1010 (2,87%).
+  RM1 Island-Signed: 124/1010 (12,28%).
+  RM1 Unsigned: 857/1010 (84,85%).
+  RM2 A DO=1, Delegated-Signed: 28 domain valid, median AF maksimum 4,54×, median ukuran 186,0 B.
+  RM2 A DO=1, Island-Signed: 124 domain valid, median AF maksimum 4,47×, median ukuran 183,0 B.
+  RM2 A DO=1, Unsigned: 855 domain valid, median AF maksimum 1,64×, median ukuran 76,0 B.
+  RM2 TXT DO=1, Delegated-Signed: 29 domain valid, median AF maksimum 11,56×, median ukuran 459,0 B.
+  RM2 TXT DO=1, Island-Signed: 124 domain valid, median AF maksimum 9,59×, median ukuran 407,5 B.
+  RM2 TXT DO=1, Unsigned: 855 domain valid, median AF maksimum 4,47×, median ukuran 193,0 B.
+  RM3 A, Delegated-Signed: 28 domain berpasangan, median ΔAF +2,67×, median ΔS +107,0 B.
+  RM3 A, Island-Signed: 124 domain berpasangan, median ΔAF +2,63×, median ΔS +108,0 B.
+  RM3 A, Unsigned: 855 domain berpasangan, median ΔAF 0,00×, median ΔS 0,0 B.
+  RM3 TXT, Delegated-Signed: 29 domain berpasangan, median ΔAF +2,67×, median ΔS +107,0 B.
+  RM3 TXT, Island-Signed: 124 domain berpasangan, median ΔAF +2,63×, median ΔS +108,0 B.
+  RM3 TXT, Unsigned: 855 domain berpasangan, median ΔAF 0,00×, median ΔS 0,0 B.
