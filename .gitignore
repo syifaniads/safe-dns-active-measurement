@@ -4,9 +4,10 @@ __pycache__/
 .env
 .env.*
 research/
-hasil/
+output/
+results/
 *.csv
-!/analisis/data/pengamatan_sintetis.csv
+!/analysis/data/synthetic_observations.csv
 *.parquet
 *.sqlite*
 *.pcap
@@ -16,3 +17,4 @@ hasil/
 *.docx
 *.pdf
 *.zip
+*.tar.gz

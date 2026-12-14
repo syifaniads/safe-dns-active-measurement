@@ -1,94 +1,94 @@
 {
-  "keterangan": "Skenario sintetis. Angka ilustrasi dibuat terpisah dari arsip.",
-  "sumber": {
-    "daftar_sintetis_1": [
+  "description": "Synthetic scenario. Its example values were created independently of the research archive.",
+  "sources": {
+    "synthetic_source_1": [
       " D01.",
       "D02",
       "D03"
     ],
-    "daftar_sintetis_2": [
+    "synthetic_source_2": [
       "D01",
       "D04",
       "D05"
     ]
   },
-  "bukti": {
+  "evidence": {
     "D01": {
-      "ds_cocok": true,
-      "tanda_tangan_valid": true
+      "matching_ds": true,
+      "valid_signature": true
     },
     "D02": {
-      "ds_tidak_ada": true,
-      "tanda_tangan_valid": true
+      "ds_absent": true,
+      "valid_signature": true
     },
     "D03": {
-      "ds_tidak_ada": true,
-      "material_tidak_ada": true
+      "ds_absent": true,
+      "dnssec_material_absent": true
     },
     "D04": {
-      "ds_tidak_ada": true,
-      "material_tidak_ada": true
+      "ds_absent": true,
+      "dnssec_material_absent": true
     }
   },
   "endpoint": {
     "D01": [
       {
         "label": "E03",
-        "nama": "NS-1",
-        "alamat": "2001:db8::1",
+        "name": "NS-1",
+        "address": "2001:db8::1",
         "soa_valid": true
       },
       {
         "label": "E02",
-        "nama": "NS-1",
-        "alamat": "192.0.2.2",
+        "name": "NS-1",
+        "address": "192.0.2.2",
         "soa_valid": true
       },
       {
         "label": "E01",
-        "nama": "NS-1",
-        "alamat": "192.0.2.1",
+        "name": "NS-1",
+        "address": "192.0.2.1",
         "soa_valid": true
       }
     ],
     "D02": [
       {
         "label": "E01",
-        "nama": "NS-1",
-        "alamat": "192.0.2.3",
+        "name": "NS-1",
+        "address": "192.0.2.3",
         "soa_valid": true
       }
     ],
     "D03": [
       {
         "label": "E01",
-        "nama": "NS-1",
-        "alamat": "192.0.2.4",
+        "name": "NS-1",
+        "address": "192.0.2.4",
         "soa_valid": true
       }
     ],
     "D04": [
       {
         "label": "E01",
-        "nama": "NS-1",
-        "alamat": "192.0.2.5",
+        "name": "NS-1",
+        "address": "192.0.2.5",
         "soa_valid": true
       }
     ]
   },
-  "jenis_kueri": [
+  "query_types": [
     "A"
   ],
-  "observasi": [
+  "observations": [
     {
       "domain": "D01",
       "endpoint": "E01",
-      "kueri": "A",
+      "query": "A",
       "do": 0,
       "status": "valid",
-      "kueri_byte": 40,
-      "respons_byte": 72,
-      "bagian_byte": [
+      "query_bytes": 40,
+      "response_bytes": 72,
+      "section_bytes": [
         12,
         17,
         32,
@@ -99,12 +99,12 @@
     {
       "domain": "D01",
       "endpoint": "E01",
-      "kueri": "A",
+      "query": "A",
       "do": 1,
       "status": "valid",
-      "kueri_byte": 40,
-      "respons_byte": 176,
-      "bagian_byte": [
+      "query_bytes": 40,
+      "response_bytes": 176,
+      "section_bytes": [
         12,
         17,
         136,
@@ -115,19 +115,19 @@
     {
       "domain": "D01",
       "endpoint": "E02",
-      "kueri": "A",
+      "query": "A",
       "do": 0,
-      "status": "hilang"
+      "status": "missing"
     },
     {
       "domain": "D01",
       "endpoint": "E02",
-      "kueri": "A",
+      "query": "A",
       "do": 1,
       "status": "valid",
-      "kueri_byte": 40,
-      "respons_byte": 200,
-      "bagian_byte": [
+      "query_bytes": 40,
+      "response_bytes": 200,
+      "section_bytes": [
         12,
         17,
         160,
@@ -138,12 +138,12 @@
     {
       "domain": "D02",
       "endpoint": "E01",
-      "kueri": "A",
+      "query": "A",
       "do": 0,
       "status": "valid",
-      "kueri_byte": 40,
-      "respons_byte": 80,
-      "bagian_byte": [
+      "query_bytes": 40,
+      "response_bytes": 80,
+      "section_bytes": [
         12,
         17,
         40,
@@ -154,12 +154,12 @@
     {
       "domain": "D02",
       "endpoint": "E01",
-      "kueri": "A",
+      "query": "A",
       "do": 1,
       "status": "valid",
-      "kueri_byte": 40,
-      "respons_byte": 160,
-      "bagian_byte": [
+      "query_bytes": 40,
+      "response_bytes": 160,
+      "section_bytes": [
         12,
         17,
         120,
@@ -170,12 +170,12 @@
     {
       "domain": "D03",
       "endpoint": "E01",
-      "kueri": "A",
+      "query": "A",
       "do": 0,
       "status": "valid",
-      "kueri_byte": 40,
-      "respons_byte": 72,
-      "bagian_byte": [
+      "query_bytes": 40,
+      "response_bytes": 72,
+      "section_bytes": [
         12,
         17,
         32,
@@ -186,12 +186,12 @@
     {
       "domain": "D03",
       "endpoint": "E01",
-      "kueri": "A",
+      "query": "A",
       "do": 1,
       "status": "valid",
-      "kueri_byte": 40,
-      "respons_byte": 72,
-      "bagian_byte": [
+      "query_bytes": 40,
+      "response_bytes": 72,
+      "section_bytes": [
         12,
         17,
         32,
@@ -202,16 +202,16 @@
     {
       "domain": "D04",
       "endpoint": "E01",
-      "kueri": "A",
+      "query": "A",
       "do": 0,
-      "status": "hilang"
+      "status": "missing"
     },
     {
       "domain": "D04",
       "endpoint": "E01",
-      "kueri": "A",
+      "query": "A",
       "do": 1,
-      "status": "hilang"
+      "status": "missing"
     }
   ]
 }

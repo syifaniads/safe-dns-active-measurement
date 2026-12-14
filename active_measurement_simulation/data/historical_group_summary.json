@@ -1,0 +1,126 @@
+{
+  "sources": {
+    "coverage": "P2 revision, §3.6 and §5.3.4",
+    "rm2": "P2 revision, Table 6.2",
+    "rm3": "P2 revision, Table 6.3",
+    "rm1_candidate_frame": "P2 revision, section 6.1 and the verified RM1 archive summary",
+    "measurement_sample_status": "P2 revision, Table 6.1"
+  },
+  "coverage": {
+    "candidates": 1056,
+    "excluded": 46,
+    "domain": 1010,
+    "endpoint": 1952,
+    "completed": 31232,
+    "planned": 31232,
+    "included_in_analysis": 27236
+  },
+  "rm2": [
+    {
+      "query": "A",
+      "status": "Delegated-Signed",
+      "valid_domains": 28,
+      "median_maximum_af": "4.54",
+      "median_response_bytes": "186.0"
+    },
+    {
+      "query": "A",
+      "status": "Island-Signed",
+      "valid_domains": 124,
+      "median_maximum_af": "4.47",
+      "median_response_bytes": "183.0"
+    },
+    {
+      "query": "A",
+      "status": "Unsigned",
+      "valid_domains": 855,
+      "median_maximum_af": "1.64",
+      "median_response_bytes": "76.0"
+    },
+    {
+      "query": "TXT",
+      "status": "Delegated-Signed",
+      "valid_domains": 29,
+      "median_maximum_af": "11.56",
+      "median_response_bytes": "459.0"
+    },
+    {
+      "query": "TXT",
+      "status": "Island-Signed",
+      "valid_domains": 124,
+      "median_maximum_af": "9.59",
+      "median_response_bytes": "407.5"
+    },
+    {
+      "query": "TXT",
+      "status": "Unsigned",
+      "valid_domains": 855,
+      "median_maximum_af": "4.47",
+      "median_response_bytes": "193.0"
+    }
+  ],
+  "rm3": [
+    {
+      "query": "A",
+      "status": "Delegated-Signed",
+      "paired_domains": 28,
+      "median_delta_af": "+2.67",
+      "median_delta_bytes": "+107.0"
+    },
+    {
+      "query": "A",
+      "status": "Island-Signed",
+      "paired_domains": 124,
+      "median_delta_af": "+2.63",
+      "median_delta_bytes": "+108.0"
+    },
+    {
+      "query": "A",
+      "status": "Unsigned",
+      "paired_domains": 855,
+      "median_delta_af": "0.00",
+      "median_delta_bytes": "0.0"
+    },
+    {
+      "query": "TXT",
+      "status": "Delegated-Signed",
+      "paired_domains": 29,
+      "median_delta_af": "+2.67",
+      "median_delta_bytes": "+107.0"
+    },
+    {
+      "query": "TXT",
+      "status": "Island-Signed",
+      "paired_domains": 124,
+      "median_delta_af": "+2.63",
+      "median_delta_bytes": "+108.0"
+    },
+    {
+      "query": "TXT",
+      "status": "Unsigned",
+      "paired_domains": 855,
+      "median_delta_af": "0.00",
+      "median_delta_bytes": "0.0"
+    }
+  ],
+  "measurement_sample_status": {
+    "Delegated-Signed": {
+      "domain": 29,
+      "percent": "2.87"
+    },
+    "Island-Signed": {
+      "domain": 124,
+      "percent": "12.28"
+    },
+    "Unsigned": {
+      "domain": 857,
+      "percent": "84.85"
+    }
+  },
+  "rm1_candidate_frame": {
+    "Delegated-Signed": 29,
+    "Island-Signed": 124,
+    "Unsigned": 857,
+    "Indeterminate": 46
+  }
+}

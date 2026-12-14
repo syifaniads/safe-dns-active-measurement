@@ -1,7 +1,7 @@
 {
-  "zona": "contoh.test.",
-  "waktu_pengamatan": "2026-12-01T00:00:00+00:00",
-  "status_bukti_induk": "ds_induk_terverifikasi",
+  "zone": "contoh.test.",
+  "observed_at": "2026-12-01T00:00:00+00:00",
+  "parent_evidence_status": "parent_ds_verified",
   "ds": [
     "46160 13 2 32fc61aef418a87bf4ec116629927fe0df6092d85e8158bb33cf1cc68fa8145a"
   ],

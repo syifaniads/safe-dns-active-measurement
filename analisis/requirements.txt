@@ -1,2 +1,0 @@
-dnspython==2.8.0
-cryptography==51.0.0

@@ -1,0 +1,77 @@
+Stage 1 | Candidate frame
+  Input: Synthetic scenario. Its example values were created independently of the research archive.
+  5 unique names after normalization.
+
+Stage 2 | DNSSEC classification
+  D01: Delegated-Signed
+  D02: Island-Signed
+  D03: Unsigned
+  D04: Unsigned
+  D05: excluded because evidence is incomplete
+  Delegated-Signed: 1
+  Island-Signed: 1
+  Unsigned: 2
+
+Stage 3 | Endpoint selection and query groups
+  D01: E01, E02
+  D02: E01
+  D03: E01
+  D04: E01
+  A → operational
+  AAAA → operational
+  NS → operational
+  MX → operational
+  TXT → operational
+  DNSKEY → cryptographic support
+  ANY → additional ANY check
+  NEGATIVE_A → additional negative-response check
+
+Stage 4 | Message size reconciliation and AF
+  D01/E01 A DO=0: 12 + 17 + 32 + 0 + 11 = 72 B, AF 72/40 = 1.800×
+  D01/E01 A DO=1: 12 + 17 + 136 + 0 + 11 = 176 B, AF 176/40 = 4.400×
+  D01/E02 A DO=1: 12 + 17 + 160 + 0 + 11 = 200 B, AF 200/40 = 5.000×
+  D02/E01 A DO=0: 12 + 17 + 40 + 0 + 11 = 80 B, AF 80/40 = 2.000×
+  D02/E01 A DO=1: 12 + 17 + 120 + 0 + 11 = 160 B, AF 160/40 = 4.000×
+  D03/E01 A DO=0: 12 + 17 + 32 + 0 + 11 = 72 B, AF 72/40 = 1.800×
+  D03/E01 A DO=1: 12 + 17 + 32 + 0 + 11 = 72 B, AF 72/40 = 1.800×
+
+Stage 5 | Domain aggregation and DO pairs
+  D01/E01: ΔS +104 B, ΔAF +2.600×
+  D01/E02: incomplete pair (DO=0 missing)
+  D01: maximum AF at DO=1 5.000×
+  D01: 1 pairs, mean ΔAF +2.600× and ΔS +104.0 B
+  D02/E01: ΔS +80 B, ΔAF +2.000×
+  D02: maximum AF at DO=1 4.000×
+  D02: 1 pairs, mean ΔAF +2.000× and ΔS +80.0 B
+  D03/E01: ΔS +0 B, ΔAF +0.000×
+  D03: maximum AF at DO=1 1.800×
+  D03: 1 pairs, mean ΔAF +0.000× and ΔS +0.0 B
+  D04/E01: incomplete pair (DO=0/1 missing)
+  D04: maximum AF at DO=1 unavailable
+  D04: 0 pairs, differences unavailable
+  RM2 A Delegated-Signed: 1/1 valid domains, median maximum 5.000×
+  RM2 A Island-Signed: 1/1 valid domains, median maximum 4.000×
+  RM2 A Unsigned: 1/2 valid domains, median maximum 1.800×
+
+Historical thesis aggregates (P2 revision)
+  Frame 1056, excluded 46, sample 1010, endpoints 1952.
+  31232/31232 observations completed, 27236 included in analysis.
+  RM1 candidate frame, Delegated-Signed: 29/1056.
+  RM1 candidate frame, Island-Signed: 124/1056.
+  RM1 candidate frame, Unsigned: 857/1056.
+  RM1 candidate frame, Indeterminate: 46/1056.
+  Measurement sample, Delegated-Signed: 29/1010 (2.87%).
+  Measurement sample, Island-Signed: 124/1010 (12.28%).
+  Measurement sample, Unsigned: 857/1010 (84.85%).
+  RM2 A DO=1, Delegated-Signed: 28 valid domains, median maximum AF 4.54×, median response size 186.0 B.
+  RM2 A DO=1, Island-Signed: 124 valid domains, median maximum AF 4.47×, median response size 183.0 B.
+  RM2 A DO=1, Unsigned: 855 valid domains, median maximum AF 1.64×, median response size 76.0 B.
+  RM2 TXT DO=1, Delegated-Signed: 29 valid domains, median maximum AF 11.56×, median response size 459.0 B.
+  RM2 TXT DO=1, Island-Signed: 124 valid domains, median maximum AF 9.59×, median response size 407.5 B.
+  RM2 TXT DO=1, Unsigned: 855 valid domains, median maximum AF 4.47×, median response size 193.0 B.
+  RM3 A, Delegated-Signed: 28 paired domains, median ΔAF +2.67×, median ΔS +107.0 B.
+  RM3 A, Island-Signed: 124 paired domains, median ΔAF +2.63×, median ΔS +108.0 B.
+  RM3 A, Unsigned: 855 paired domains, median ΔAF 0.00×, median ΔS 0.0 B.
+  RM3 TXT, Delegated-Signed: 29 paired domains, median ΔAF +2.67×, median ΔS +107.0 B.
+  RM3 TXT, Island-Signed: 124 paired domains, median ΔAF +2.63×, median ΔS +108.0 B.
+  RM3 TXT, Unsigned: 855 paired domains, median ΔAF 0.00×, median ΔS 0.0 B.
