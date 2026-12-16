@@ -11,7 +11,7 @@ from pathlib import Path
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('summary', type=Path, help='Archived endpoint_summary.csv')
-    parser.add_argument('--out', type=Path, required=True, help='New local CSV')
+    parser.add_argument('--out', type=Path, default=Path('output/dataset_SOA_endpoints.csv'), help='New local CSV (default: output/dataset_SOA_endpoints.csv)')
     args = parser.parse_args()
     candidates = defaultdict(list)
     with args.summary.open(encoding='utf-8-sig', newline='') as src:

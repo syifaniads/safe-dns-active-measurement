@@ -1,0 +1,6 @@
+Domain,Nameserver,IP
+d01,e01.example.test,192.0.2.1
+d01,e02.example.test,192.0.2.2
+i01,e01.example.test,192.0.2.3
+u01,e01.example.test,192.0.2.4
+u02,e01.example.test,192.0.2.5

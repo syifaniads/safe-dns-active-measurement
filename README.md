@@ -10,6 +10,8 @@ Tabel 4.1 memetakan modul berikut ke Algoritma 5.1–5.5. Jalankan perintah dari
 | 4 · Pengukuran | [measure_dns.py](measure_dns.py) | Kirim kueri UDP langsung ke peladen otoritatif lokal. Catat ukuran pesan dari datagram aktual, kelayakan respons dan AF ke CSV. |
 | 5 · Pengolahan dan analisis | [analyze_measurement.py](analyze_measurement.py) | Periksa keunikan observasi, status kelayakan dan ukuran pesan. Hitung median AF per tipe dan per domain lengkap, selisih pasangan DO, dan perbandingan DNSKEY jika metadata tersedia. Keluaran berupa CSV dan JSON. |
 
+Seluruh berkas publik yang dirujuk dalam Tabel 5.2 dapat dibuka melalui [berkas_penelitian/](berkas_penelitian/). Indeks di sana menghubungkan tiap modul dengan skrip, contoh keluaran, dan hasil agregat penelitian.
+
 ## Contoh yang dapat langsung dijalankan
 
 Analisis contoh menggunakan pustaka standar Python. Pilih direktori keluaran baru.
@@ -49,9 +51,9 @@ Sesuaikan lokasi sumber dengan penyimpanan lokal. Setiap modul memakai masukan a
 base=../research
 archive="$base/refactored"
 field="$archive/results/field_measurement/main_02_wire_audit"
-python combine_openintel.py --source "$base" --tranco ../tranco_N2V3W-1m.csv.zip --out output/frame.csv
+python combine_openintel.py --source "$base" --tranco ../tranco_N2V3W-1m.csv.zip --out output/domain_candidates.csv
 python classify_dnssec.py --root "$archive" --out output/classification
-python select_endpoints.py "$archive/c1_preflight/main_01/endpoint_summary.csv" --out output/selected.csv
+python select_endpoints.py "$archive/c1_preflight/main_01/endpoint_summary.csv" --out output/dataset_SOA_endpoints.csv
 python analysis/export_archived_observations.py --measurement "$field" --out output/replay
 python analyze_measurement.py output/replay/measurement_results.csv --dataset historical \
   --keys "$archive/results/analysis/metadata_supplement/historical_unique_key_lengths.csv" --out output/historical

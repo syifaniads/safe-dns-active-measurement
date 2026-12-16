@@ -1,0 +1,6 @@
+dataset,query_type,Unsigned_median_af,Unsigned_valid_domains,Island-Signed_median_af,Island-Signed_valid_domains,Delegated-Signed_median_af,Delegated-Signed_valid_domains
+historical,A,1.64,855,4.475,124,4.538461538461538,28
+historical,AAAA,2.3333333333333335,855,5.2368421052631575,124,5.280583214793741,28
+historical,NS,2.3095238095238093,855,5.075,124,5.102564102564102,29
+historical,MX,3.0,855,6.512195121951219,124,6.625,29
+historical,TXT,4.465116279069767,855,9.5875,124,11.564102564102564,29
