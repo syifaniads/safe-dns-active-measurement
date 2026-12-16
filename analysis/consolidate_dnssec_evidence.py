@@ -14,9 +14,9 @@ def index(rows,*cols):
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def js(x):return json.dumps(x,ensure_ascii=False,sort_keys=True)
 def counts(rows,k):return dict(Counter(r[k] for r in rows))
-def main():
-    if not __debug__: raise RuntimeError("Do not use -O because archive verification uses assertions.")
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--root',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);args=ap.parse_args();root=Path(args.root);out=Path(args.out);out.mkdir(parents=True,exist_ok=False)
+def consolidate(root,out):
+    if not __debug__: raise RuntimeError("Archive verification needs assertions.")
+    out.mkdir(parents=True,exist_ok=False)
     paths={k:root/v for k,v in {'master':'master_b7_complete/domain_master_complete.csv','dict':'master_b7_complete/data_dictionary.csv','b7':'b7_results/domain_master_final.csv','ep7':'b7_results/endpoint_inventory_final.csv','b8':'b8_results/domain_summary.csv','b8merge':'b8_audit_consolidation/domain_master_B7_B8.csv','b8audit':'b8_results/audit_summary.json','b8meta':'b8_results/metadata.json','b8raw':'b8_results/attempts.jsonl','b8control':'b8_results/controls.jsonl','b9':'b9_results/domain_summary.csv','ep9':'b9_results/endpoint_summary.csv','probe9':'b9_results/probe_summary.csv','b9audit':'b9_results/audit_summary.json','b9meta':'b9_results/metadata.json','b9raw':'b9_results/attempts.jsonl','supp':'b9_archived_key_audit/supplement_probes.csv','suppdomain':'b9_archived_key_audit/domain_summary.csv','suppaudit':'b9_archived_key_audit/audit_summary.json','b5raw':'b5_results/attempts.jsonl','b6raw':'b6_results/attempts.jsonl','parent':'parent_incremental/parent_consolidated_incremental.csv','b5script':'b5_verify_child.py','b8script':'b8_resolver_crosscheck.py','b9script':'b9_denial_characterization.py','suppscript':'b9_audit_archived_keys.py'}.items()}
     hashes={k:sha(p) for k,p in paths.items()}; m8=json.loads(paths['b8meta'].read_text());m9=json.loads(paths['b9meta'].read_text());sa=json.loads(paths['suppaudit'].read_text());a9=json.loads(paths['b9audit'].read_text());a8=json.loads(paths['b8audit'].read_text())
     assert hashes['b7']==m8['master_sha256']==m9['inputs']['b7_results/domain_master_final.csv'];assert hashes['b8script']==m8['script_sha256'];assert hashes['ep7']==m9['inputs']['b7_results/endpoint_inventory_final.csv'];assert hashes['parent']==m9['inputs']['parent_incremental/parent_consolidated_incremental.csv'];assert hashes['b5script']==m9['b5_sha256'];assert hashes['b9script']==m9['script_sha256']
@@ -49,4 +49,8 @@ def main():
     write(out/'data_dictionary_B10.csv',dictionary)
     summary=dict(domains=len(new),columns=len(new[0]),endpoint_rows=len(neweps),classification=counts(new,'Final_Classification'),resolver_status=counts(new,'B8_Resolver_Status'),confirmed_bogus=0,signed_domain_mechanisms=counts([r for r in new if r['B9_Scope']=='MEASURED_SIGNED_DOMAIN'],'B9_Combined_Mechanisms'),combined_probes=counts(combined,'Combined_Semantic_Status'),combined_nsec3param=param(combined),fresh_dnskey_endpoints=sum(e['Key_Status'] in ('LOCAL_DNSKEY_VALID','DS_LINKED_FROZEN_PARENT') for e in ep9.values()),archived_supplement_probes=len(supp),primary_candidates=819,broader_candidates=857,source_sha256=hashes,qualification='Offline merge only; no new measurements or reclassification. B9 bounded proofs; archived keys distinct from fresh observations. B8 upstream identity not independently verified.')
     assert summary['signed_domain_mechanisms']==sa['combined_domain_mechanisms'];assert summary['resolver_status']==a8['resolver_statuses'];(out/'audit_summary_B10.json').write_text(json.dumps(summary,indent=2,ensure_ascii=False));print(json.dumps({k:v for k,v in summary.items() if k!='source_sha256'},indent=2))
+def main():
+    
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--root',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);args=ap.parse_args();root=Path(args.root);out=Path(args.out);consolidate(root,out)
+
 if __name__=='__main__':main()

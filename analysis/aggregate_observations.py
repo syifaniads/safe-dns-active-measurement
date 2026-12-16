@@ -5,12 +5,18 @@ from collections import Counter, defaultdict
 import csv
 from fractions import Fraction
 import json
+from math import ceil
 from pathlib import Path
-from statistics import mean, median
+from statistics import mean, median, quantiles, stdev
 
 
 FIXTURE = Path(__file__).resolve().parent / 'data' / 'synthetic_observations.csv'
+RM2_FIXTURE = FIXTURE.with_name('synthetic_rm2_observations.csv')
 STATUS = ('delegated-signed', 'island-signed', 'unsigned')
+STATUS_LABELS = {
+    'unsigned': 'Unsigned', 'island-signed': 'Island-Signed',
+    'delegated-signed': 'Delegated-Signed',
+}
 OPERATIONAL_QUERY_TYPES = ('A', 'AAAA', 'NS', 'MX', 'TXT')
 REQUIRED_COLUMNS = {
     'domain', 'status', 'measurement_group', 'query_type', 'endpoint_label',
@@ -30,7 +36,7 @@ def query_group(scenario, query_type):
     raise ValueError('The measurement group does not match the query type.')
 
 
-def read_observations(path):
+def read_observations(path, *, rm2_only=False):
     domain_status = {}
     observations = {}
     with path.open(encoding='utf-8-sig', newline='') as file:
@@ -44,7 +50,11 @@ def read_observations(path):
             query_type = row['query_type'].strip().upper()
             do_value = row['do'].strip()
             included = row['included_in_analysis'].strip().lower()
-            group = query_group(row['measurement_group'].strip(), query_type)
+            scenario = row['measurement_group'].strip()
+            if rm2_only and (scenario != 'main' or do_value != '1'
+                             or query_type not in OPERATIONAL_QUERY_TYPES):
+                continue
+            group = query_group(scenario, query_type)
             key = (domain, status, group, query_type, endpoint, do_value)
             if (not domain or not endpoint or status not in STATUS or do_value not in ('0', '1')
                     or included not in ('true', 'false', '0', '1') or key in observations
@@ -115,12 +125,124 @@ def summarize_rm3(observations):
     return summary
 
 
+def describe_af(values):
+    if not values:
+        return {}
+    percentiles = quantiles(values, n=100, method='inclusive') if len(values) > 1 else values * 99
+    return {
+        'median': float(median(values)), 'mean': float(mean(values)),
+        'sd': stdev(values) if len(values) > 1 else None,
+        'q1': float(percentiles[24]), 'q3': float(percentiles[74]),
+        'iqr': float(percentiles[74] - percentiles[24]),
+        'p95': float(percentiles[94]), 'min': float(min(values)), 'max': float(max(values)),
+    }
+
+
+def summarize_rm2_report(domain_status, observations):
+    if not observations:
+        raise ValueError('No main DO=1 observations for the five operational query types.')
+    maxima = defaultdict(dict)
+    for (domain, _, _, query_type, _, _), observation in observations.items():
+        if observation is not None:
+            af, _ = observation
+            domain_maxima = maxima[domain]
+            domain_maxima[query_type] = max(af, domain_maxima.get(query_type, af))
+
+    counts = Counter(domain_status.values())
+    required_query_types = set(OPERATIONAL_QUERY_TYPES)
+    by_query = {query_type: {} for query_type in OPERATIONAL_QUERY_TYPES}
+    overall = {}
+    for status, label in STATUS_LABELS.items():
+        same_status = [values for domain, values in maxima.items() if domain_status[domain] == status]
+        for query_type in OPERATIONAL_QUERY_TYPES:
+            values = [row[query_type] for row in same_status if query_type in row]
+            by_query[query_type][label] = {
+                'valid_domains': len(values), 'sample_domains': counts[status], **describe_af(values),
+            }
+        complete = [median(list(row.values())) for row in same_status
+                    if row.keys() == required_query_types]
+        overall[label] = {
+            'valid_domains': len(complete), 'sample_domains': counts[status], **describe_af(complete),
+        }
+    return by_query, overall
+
+
+def render_rm2_chart(overall, dataset):
+    title = 'Median Faktor Amplifikasi Keseluruhan Menurut Status DNSSEC pada DO=1'
+    intervals = 6
+    step = max(1, ceil(max(group.get('median', 0) for group in overall.values()) * 1.1 / intervals))
+    scale = 212 / (intervals * step)
+    baseline = 282
+    svg = [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="840" height="344" viewBox="0 0 840 344" '
+        'role="img" aria-labelledby="title">',
+        f'<title id="title">{title}</title>',
+        '<rect width="840" height="344" fill="white"/>',
+        '<g font-family="Calibri, Lato, sans-serif" fill="#17252f">',
+        f'<text x="420" y="27" text-anchor="middle" font-size="20" font-weight="bold">{title}</text>',
+    ]
+    if dataset == 'synthetic':
+        svg.append('<text x="420" y="49" text-anchor="middle" font-size="16">Contoh sintetis</text>')
+    for tick in range(intervals + 1):
+        y = baseline - scale * step * tick
+        svg.extend([
+            f'<line x1="90" x2="810" y1="{y:.1f}" y2="{y:.1f}" stroke="#dfe4e7"/>',
+            f'<text x="77" y="{y + 5:.1f}" text-anchor="end" font-size="17">{tick * step}</text>',
+        ])
+    svg.extend([
+        f'<path d="M 90 70 V {baseline} H 810" fill="none" stroke="#17252f"/>',
+        '<text x="24" y="176" transform="rotate(-90 24 176)" text-anchor="middle" font-size="18">AF (×)</text>',
+    ])
+    for x, color, (label, group) in zip((210, 450, 690), ('#6e808c', '#427b9c', '#174966'), overall.items()):
+        value = group.get('median')
+        if value is not None:
+            height = value * scale
+            y = baseline - height
+            number = f'{value:.2f}'.replace('.', ',')
+            svg.extend([
+                f'<rect x="{x - 60}" y="{y:.2f}" width="120" height="{height:.2f}" fill="{color}"/>',
+                f'<text x="{x}" y="{y - 9:.2f}" text-anchor="middle" font-size="19" '
+                f'font-weight="bold">{number}×</text>',
+            ])
+        else:
+            svg.append(f'<text x="{x}" y="268" text-anchor="middle" font-size="17">Data tidak lengkap</text>')
+        svg.append(f'<text x="{x}" y="312" text-anchor="middle" font-size="19">{label}</text>')
+    svg.append('</g></svg>')
+    return '\n'.join(svg) + '\n'
+
+
+def write_rm2_report(path, output, dataset, *, chart=True):
+    domain_status, observations = read_observations(path, rm2_only=True)
+    by_query, overall = summarize_rm2_report(domain_status, observations)
+    output.mkdir(parents=True, exist_ok=True)
+    with (output / 'rm2_by_query.csv').open('w', encoding='utf-8', newline='') as file:
+        writer = csv.writer(file)
+        writer.writerow(['dataset', 'query_type', *[column for label in STATUS_LABELS.values()
+                        for column in (f'{label}_median_af', f'{label}_valid_domains')]])
+        for query_type, groups in by_query.items():
+            writer.writerow([dataset, query_type, *[value for group in groups.values()
+                            for value in (group.get('median'), group['valid_domains'])]])
+    summary = {'dataset': dataset, 'measurement_group': 'main', 'do': 1,
+               'operational_query_types': OPERATIONAL_QUERY_TYPES, 'overall': overall, 'by_query': by_query}
+    (output / 'rm2_distribution.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
+    if chart:
+        (output / 'rm2_median_af.svg').write_text(render_rm2_chart(overall, dataset), encoding='utf-8')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('csv', type=Path, nargs='?', default=FIXTURE,
+    parser.add_argument('csv', type=Path, nargs='?',
                         help='Local observation CSV or the bundled synthetic example.')
+    parser.add_argument('--rm2-out', type=Path, help='Write the DO=1 operational RM2 report to this directory.')
+    parser.add_argument('--dataset', choices=('synthetic', 'historical'), default='synthetic',
+                        help='Label the RM2 report; historical requires an explicit private observation CSV.')
     args = parser.parse_args()
-    domain_status, observations = read_observations(args.csv)
+    if args.dataset == 'historical' and (args.csv is None or args.rm2_out is None):
+        parser.error('--dataset historical requires a local CSV and --rm2-out.')
+    if args.rm2_out is not None:
+        write_rm2_report(args.csv or RM2_FIXTURE, args.rm2_out, args.dataset)
+        return
+    domain_status, observations = read_observations(args.csv or FIXTURE)
     counts = Counter(domain_status.values())
     results = {
         'coverage': {

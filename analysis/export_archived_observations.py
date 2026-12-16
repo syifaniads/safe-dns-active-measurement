@@ -8,7 +8,10 @@ from pathlib import Path
 import sqlite3
 from statistics import mean
 
-from measurement_archive import MeasurementArchive
+if __package__:
+    from .measurement_archive import MeasurementArchive
+else:
+    from measurement_archive import MeasurementArchive
 
 
 def write_csv(path, rows, omit=()):
