@@ -40,12 +40,12 @@ def dnskey_summary(observations, keys):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('csv', nargs='?', type=Path, help='Consolidated observation CSV')
-    parser.add_argument('--dataset', choices=['synthetic', 'historical'], default='synthetic')
+    parser.add_argument('--dataset', choices=['synthetic', 'local', 'historical'], default='synthetic')
     parser.add_argument('--out', required=True, type=Path, help='New results directory')
     parser.add_argument('--keys', type=Path, help='Historical DNSKEY family CSV for Table 6.3')
     args = parser.parse_args()
-    if args.dataset == 'historical' and args.csv is None:
-        parser.error('Historical analysis requires the field observation CSV.')
+    if args.dataset != 'synthetic' and args.csv is None:
+        parser.error('This dataset requires an explicit observation CSV.')
     source = args.csv or RM2_FIXTURE
     _, observations = read_observations(source)
     pairs = summarize_rm3(observations)
